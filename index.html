@@ -429,6 +429,19 @@ footer p{color:var(--dim);margin:0}
 #puzzle{width:min(94vw,760px)}
 #puzzle iframe{display:block;width:100%;height:min(70vh,640px);border:0;border-radius:16px;background:#1b234a}
 #puzzle .bar p{font-weight:500;color:var(--mute)}
+
+/* v5: chief mentor proof */
+.proof{margin:0 0 20px;padding:clamp(24px,3.4vw,36px);display:grid;gap:18px;border-color:var(--line)}
+.proof::before{opacity:.9;background:radial-gradient(420px circle at var(--mx,15%) var(--my,0%),rgba(255,255,255,.18),transparent 60%),radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%)}
+.proof-head{display:flex;gap:16px;align-items:center}
+.proof-head h3{font-size:clamp(22px,2.6vw,30px);margin-top:8px}
+.proof i.ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;color:var(--acc);background:var(--soft);border:1px solid var(--line)}
+.proof blockquote{margin:0;padding:4px 0 4px 22px;border-left:3px solid var(--acc);font:500 clamp(17px,1.9vw,20px)/1.55 var(--body);color:#e3e8f2}
+.proof figcaption{font-size:15px;color:var(--mute)}
+.proof figcaption b{color:var(--ink)}
+.proof figcaption span{display:block;font-size:13.5px;color:var(--dim);margin-top:2px}
+.proof.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{30%{box-shadow:0 0 0 3px var(--acc),0 30px 60px -30px rgba(0,0,0,.75)}}
 </style>
 </head>
 <body>
@@ -521,7 +534,7 @@ footer p{color:var(--dim);margin:0}
           <li>I am a Senior Data Scientist at Yash Technologies, building production agentic AI solutions for enterprise IT ticket resolution. These integrate ManageEngine and ServiceNow with automated approval and resolution workflows, built with AutoGen agents, MCP, FastAPI, Redis and Azure.</li>
           <li>At PwC I worked on Generative AI solutions for clients including Molina Healthcare, Banner Health, Brookfield and GE Aerospace, using agentic frameworks on Azure (AutoGen, AI Search, Document Intelligence, Cosmos DB) and AWS (Bedrock agents and flows, RAG on OpenSearch Serverless).</li>
           <li>At TCS I led NLP and LLM work: domain ontologies and graph networks for cognitive search, an Elasticsearch ticket routing system, RAG-based question answering with LangChain and FAISS, and fine-tuning LLMs with LoRA for domain-specific tasks.</li>
-          <li>My roots are in teaching and mentoring. At TalentSprint I grew from trainee to mentor in the IIIT Hyderabad AIML program and led content for the IISc Computational Data Science program, building 25+ mini projects with peers.</li>
+          <li>My roots are in teaching and mentoring. At TalentSprint I grew from trainee to mentor in the IIIT Hyderabad AIML program and led content for the IISc Computational Data Science program, building 25+ mini projects with peers. In January 2023 TalentSprint named me Chief Mentor of its CDS-B5 lab sessions.</li>
           <li>Alongside machine learning I build full stack applications with Django, Spring Boot, FastAPI and React, so I can take an AI idea from a notebook to a secure, deployed product.</li>
         </ul>
       </div>
@@ -635,6 +648,14 @@ footer p{color:var(--dim);margin:0}
 <section id="achievements" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head"><h2>Achievements</h2></div>
+    <figure class="proof g" id="mentor-proof" data-tilt>
+      <div class="proof-head">
+        <i class="ico fas fa-chalkboard-user"></i>
+        <div><span class="tag">Leadership · January 2023</span><h3>Chief Mentor, CDS-B5 lab sessions at TalentSprint</h3></div>
+      </div>
+      <blockquote>Please note, going forward, Venu will be the Chief Mentor of the CDS-B5 Lab sessions (Tutorial and Miniproject). He will be session in-charge for smooth delivery and will participate in technical discussions and problem resolutions wherever required.</blockquote>
+      <figcaption><b>Surobhi Lahiri</b>, Associate Director, Academics, TalentSprint<span>Excerpt from her email to the CDS-B5 mentor team, 19 January 2023</span></figcaption>
+    </figure>
     <div class="awards" id="awards"></div>
     <div class="sub">
       <div class="seg" id="cert-seg" role="tablist" aria-label="Certificate type"><span class="thumb"></span><button type="button" role="tab" aria-selected="true" data-g="pro">Certifications</button><button type="button" role="tab" aria-selected="false" data-g="course">Courses and training</button></div>
@@ -816,6 +837,7 @@ footer p{color:var(--dim);margin:0}
     {t: 'Vignana Vardhini High School', d: '2012 passed out', b: 'Secondary Education'}
   ];
   const awards = [
+    ['fa-chalkboard-user', 'Named Chief Mentor of the CDS-B5 (Computational Data Science) lab sessions at TalentSprint in January 2023, as session in-charge for tutorials and mini projects.', '#mentor-proof', 'Read the email excerpt'],
     ['fa-medal', 'Employee of the Month twice in a single year at TCS, with the Digital Milestone Award under TCS Wings1 and Hi-Talent recognition for clearing every technical evaluation.', '', ''],
     ['fab fa-google', 'Google Cloud Professional Machine Learning Engineer, earned through PwC\u2019s annual upskilling programme.', 'https://www.credly.com/badges/2d77433d-8802-445d-ae83-d1bfc05c01a5/public_url', 'Verify on Credly'],
     ['fab fa-microsoft', 'Microsoft Certified: Azure Data Scientist Associate and Azure AI Fundamentals.', 'https://learn.microsoft.com/en-us/users/venukumar-9849/credentials/523e1bb8f98834c7', 'View credential'],
@@ -826,7 +848,7 @@ footer p{color:var(--dim);margin:0}
     ['fa-vial-circle-check', 'Measure before shipping', 'Every system gets a test that can fail: held-out release gates, real-time testing and statistical checks against the source data.', '95% accuracy in real-time testing; EvidenceDesk CI gate with 0 unsupported claims; KS tests on every synthetic data run.'],
     ['fa-user-shield', 'Keep people and permissions in the loop', 'Generative AI should cite its evidence, respect access rights and leave final decisions to a person.', 'EvidenceDesk exports nothing without human approval and retrieves only permission-filtered evidence.'],
     ['fa-chart-line', 'Tie the work to business outcomes', 'I pick problems where AI removes real manual effort, and I measure the effort removed.', '~80% less RFP preparation for Molina Healthcare; ~30% better ticket classification and ~60% less manual lookup at TCS.'],
-    ['fa-people-group', 'Teach as I build', 'I grew up as a mentor, and I still explain the why behind every system to the people who will run it.', 'Mentored IIIT Hyderabad AIML participants and received the Teaching Excellence Award at TalentSprint.']
+    ['fa-people-group', 'Teach as I build', 'I grew up as a mentor, and I still explain the why behind every system to the people who will run it.', 'Named Chief Mentor of the CDS-B5 lab sessions at TalentSprint in January 2023, after mentoring IIIT Hyderabad AIML participants and receiving the Teaching Excellence Award.']
   ];
   const certs = [
     ['professional-machine-learning-engineer-transcript.png', 'Google Cloud Certified Professional Machine Learning Engineer', 'Google Cloud · April 2025', 'pro'],
@@ -938,6 +960,13 @@ footer p{color:var(--dim);margin:0}
 
   /* achievements */
   $('#awards').innerHTML = awards.map(([ic, t, u, l]) => `<div class="award g"><i class="ico ${ic.startsWith('fab') ? ic : 'fas ' + ic}"></i><div><p>${esc(t)}</p>${u ? `<a href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(l)}</a>` : ''}</div></div>`).join('');
+  $('#awards').addEventListener('click', e => {
+    const a = e.target.closest('a[href="#mentor-proof"]'); if (!a) return;
+    e.preventDefault();
+    const p = $('#mentor-proof');
+    p.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+    p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
+  });
 
   /* certificates: rail, drag, dots, lightbox */
   const rail = $('#rail');
@@ -1132,6 +1161,7 @@ footer p{color:var(--dim);margin:0}
     {t: 'Synthetic Data Generation Platform', s: 'Project', i: 'fa-diagram-project', go: '#p-synthetic', k: 'azure openai streamlit tabular'},
     ...skills.map(([h, l]) => ({t: h, s: 'Skills', i: 'fa-layer-group', go: '#skills', k: l.join(' ')})),
     ...certs.map(([f, t, by], i) => ({t, s: by, i: 'fa-certificate', cert: i})),
+    {t: 'Chief Mentor, CDS-B5 lab sessions', s: 'TalentSprint · January 2023', i: 'fa-chalkboard-user', go: '#mentor-proof', k: 'leadership mentoring talentsprint proof'},
     {t: 'How I work', s: 'Approach', i: 'fa-compass', go: '#approach', k: ways.map(w => w[1]).join(' ')},
     {t: 'Crossword sliding puzzle', s: 'Earlier work', i: 'fa-puzzle-piece', go: '#innovation', k: 'game java jquery'},
     {t: 'Copy email address', s: 'venujkvenk82@gmail.com', i: 'fa-envelope', copy: 'venujkvenk82@gmail.com'},
@@ -1214,7 +1244,7 @@ footer p{color:var(--dim);margin:0}
   };
 
   /* reveal on scroll: only things below the fold start hidden */
-  const revealSel = '.sec-head, .card, .role, .proj, .award, .quote, .fact, .cert, .way, .eb, .portrait, .side, .sk';
+  const revealSel = '.sec-head, .card, .role, .proj, .proof, .award, .quote, .fact, .cert, .way, .eb, .portrait, .side, .sk';
   const revObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     const el = en.target; el.classList.remove('pre');
